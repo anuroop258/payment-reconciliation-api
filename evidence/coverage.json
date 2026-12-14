@@ -1,0 +1,54 @@
+{
+  "totals": {
+    "covered_lines": 132,
+    "num_statements": 165,
+    "percent_covered": 80.0,
+    "percent_covered_display": "80",
+    "missing_lines": 33,
+    "excluded_lines": 0,
+    "percent_statements_covered": 80.0,
+    "percent_statements_covered_display": "80"
+  },
+  "files": {
+    "app/__init__.py": {
+      "covered_lines": 0,
+      "num_statements": 0,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "app/core.py": {
+      "covered_lines": 84,
+      "num_statements": 84,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "app/db.py": {
+      "covered_lines": 11,
+      "num_statements": 44,
+      "percent_covered": 25.0,
+      "percent_covered_display": "25",
+      "missing_lines": 33,
+      "excluded_lines": 0,
+      "percent_statements_covered": 25.0,
+      "percent_statements_covered_display": "25"
+    },
+    "app/main.py": {
+      "covered_lines": 37,
+      "num_statements": 37,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    }
+  }
+}

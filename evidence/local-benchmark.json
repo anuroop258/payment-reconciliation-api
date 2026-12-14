@@ -1,0 +1,21 @@
+{
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "fixture_payments": 10000,
+  "labelled_discrepancies": 500,
+  "core_parse_match_seconds_median": 0.029492,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "counts": {
+    "MATCHED": 9600,
+    "MISSING_SETTLEMENT": 250,
+    "AMOUNT_MISMATCH": 150,
+    "CURRENCY_MISMATCH": 0,
+    "UNMATCHED_SETTLEMENT": 100
+  },
+  "expected_totals_minor": {
+    "INR": 500000000
+  },
+  "postgres_validated": false
+}

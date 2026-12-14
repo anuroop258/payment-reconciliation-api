@@ -1,0 +1,35 @@
+name: PostgreSQL validation
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: payments_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U test -d payments_test"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/payments_test
+      PAYMENT_TEST_DB: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: pytest -q --cov=app --cov-report=term-missing --cov-report=json --junitxml=test-results.xml
+      - run: python -m scripts.benchmark --postgres --output benchmark.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-evidence
+          path: |
+            coverage.json
+            test-results.xml
+            benchmark.json

@@ -1,0 +1,4 @@
+payment_id,amount_minor,currency
+p1,50000,INR
+p2,45000,INR
+p4,10000,INR
